@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Demo auth service for the DevOps Incident & Deploy OS Notion template","main":"index.js","name":"auth-service","scripts":{"start":"node index.js"},"version":"1.0.0"}
