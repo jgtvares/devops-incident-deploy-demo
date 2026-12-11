@@ -1,0 +1,44 @@
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-demo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo_password_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-demo}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-demo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  checkout-api:
+    build: ./apps/checkout-api
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:-demo}:${POSTGRES_PASSWORD:-demo_password_change_me}@postgres-db:5432/${POSTGRES_DB:-demo}
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+
+  web-app:
+    build: ./apps/web-app
+    environment:
+      PORT: 3000
+      CHECKOUT_API_URL: http://checkout-api:3001
+      AUTH_SERVICE_URL: http://auth-service:3002
+    ports:
+      - "3000:3000"
+    depends_on:
+      - checkout-api
+      - auth-service
+
+  auth-service:
+    build: ./apps/auth-service
+    environment:
+      PORT: 3002
+    ports:
+      - "3002:3002"
