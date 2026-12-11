@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Demo web app for the DevOps Incident & Deploy OS Notion template","main":"index.js","name":"web-app","scripts":{"start":"node index.js"},"version":"2.8.1"}
