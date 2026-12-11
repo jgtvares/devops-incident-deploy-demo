@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Demo checkout API for the DevOps Incident & Deploy OS Notion template","main":"index.js","name":"checkout-api","scripts":{"start":"node index.js"},"version":"1.42.0"}
